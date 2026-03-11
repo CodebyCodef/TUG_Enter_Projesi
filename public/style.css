@@ -1,0 +1,361 @@
+:root {
+    --bg-color: #050510;
+    --text-color: #e0e0ff;
+    --primary-color: #4a90e2;
+    --danger-color: #e24a4a;
+    --glass-bg: rgba(15, 15, 35, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden; /* Hide scrollbars for full screen effect */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1, h2, .enter-btn {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* --- Starry Background --- */
+#stars, #stars2, #stars3 {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -2;
+    background: transparent;
+}
+
+/* Star generator via JS or CSS. We'll add a few static ones in CSS via box-shadow for simplicity, but JS gives better control. We will use a simple generic CSS star animation */
+@keyframes animStar {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-2000px); }
+}
+/* We will inject box-shadow via JS for performance and randomness, see app.js */
+
+/* --- FX Canvas --- */
+#fx-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Glass Container --- */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255,255,255,0.05);
+    position: relative;
+    z-index: 10;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-container:hover {
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(255,255,255,0.08);
+}
+
+/* --- Views --- */
+.view {
+    display: none;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Typography & Text FX --- */
+.glow-text {
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px var(--primary-color);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+.subtitle {
+    font-size: 0.4em;
+    font-family: 'Roboto', sans-serif;
+    color: #a0a0ff;
+    letter-spacing: 1px;
+    display: block;
+    margin-top: 10px;
+}
+.warning-text {
+    color: #ff4a4a;
+    text-shadow: 0 0 10px rgba(255,74,74,0.5), 0 0 20px rgba(255,74,74,0.8);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2em;
+}
+.blink-text {
+    animation: blink 1.5s infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* --- UI Elements --- */
+.controls {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+button {
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.action-btn {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    color: white;
+    box-shadow: 0 4px 15px rgba(42, 82, 152, 0.5);
+    font-size: 1.3em;
+    padding: 15px 30px;
+    border-radius: 30px;
+}
+.action-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(42, 82, 152, 0.8);
+}
+.rgb-hover {
+    position: relative;
+    overflow: hidden;
+}
+.rgb-hover::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red);
+    animation: spin 3s linear infinite;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.rgb-hover:hover::after {
+    opacity: 0.2;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.btn-primary { background: #4a90e2; color: #fff; }
+.btn-primary:hover { background: #357abd; box-shadow: 0 0 15px #4a90e2; }
+.btn-secondary { background: #555; color: #fff; }
+.btn-secondary:hover { background: #777; }
+.btn-danger { background: transparent; color: #ff6b6b; border: 1px solid #ff6b6b; }
+.btn-danger:hover { background: rgba(255,107,107,0.2); box-shadow: 0 0 10px rgba(255,107,107,0.4); }
+.small-btn {
+    padding: 8px 16px;
+    font-size: 0.9em;
+    border-radius: 6px;
+}
+
+/* --- Forms --- */
+.form-group {
+    margin-bottom: 25px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #a0a0ff;
+    font-weight: bold;
+}
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1em;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+}
+
+/* --- Photo Section --- */
+.camera-container {
+    width: 100%;
+    height: 250px;
+    background: rgba(0,0,0,0.6);
+    border: 2px dashed rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 15px;
+    position: relative;
+}
+#camera-placeholder { color: #777; font-style: italic; }
+#camera-stream, #photo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.photo-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+/* --- Select Dropdown --- */
+.projects-section h2 { margin-bottom: 15px; color: #a0a0ff; font-size: 1.5em; text-align: left; }
+.select-wrapper {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+.styled-select {
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 1.1em;
+    outline: none;
+    scrollbar-color: var(--primary-color) #111;
+}
+.styled-select option {
+    background: #111; /* fallback */
+    color: white;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.styled-select option:checked {
+    background: linear-gradient(90deg, #4a90e2, transparent);
+}
+
+/* --- BIG ENTER BUTTON --- */
+.enter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+.enter-btn {
+    font-size: 4em;
+    padding: 40px 80px;
+    border-radius: 20px;
+    background: #111;
+    color: white;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 5px;
+    cursor: pointer;
+    border: 4px solid #333;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    position: relative;
+    animation: rgb-pulse 2s infinite alternate, breathe 3s infinite ease-in-out;
+    transition: transform 0.1s;
+}
+.enter-btn:active, .enter-btn.active-press {
+    transform: scale(0.9) translateY(10px);
+    box-shadow: 0 0 50px white;
+    animation: none;
+    background: white;
+    color: black;
+}
+@keyframes breathe {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+@keyframes rgb-pulse {
+    0% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000, inset 0 0 10px #ff0000; text-shadow: 0 0 10px #ff0000; }
+    33% { border-color: #00ff00; box-shadow: 0 0 30px #00ff00, inset 0 0 15px #00ff00; text-shadow: 0 0 10px #00ff00; }
+    66% { border-color: #0000ff; box-shadow: 0 0 40px #0000ff, inset 0 0 20px #0000ff; text-shadow: 0 0 10px #0000ff; }
+    100% { border-color: #ff00ff; box-shadow: 0 0 30px #ff00ff, inset 0 0 15px #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+}
+
+.hint-text {
+    margin-top: 20px;
+    color: #888;
+    font-size: 1.1em;
+}
+
+/* --- Notifications --- */
+#notification-area {
+    position: fixed;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+.notification {
+    background: linear-gradient(90deg, #2a5298, #1e3c72);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    font-weight: bold;
+    font-size: 1.2em;
+    animation: slideDown 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, fadeOut 0.5s 4s forwards;
+    opacity: 0;
+}
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+/* Shake animation for container on success */
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+.shake {
+    animation: shake 0.5s;
+    animation-iteration-count: 1;
+}

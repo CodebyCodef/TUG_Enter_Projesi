@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUG Enter Projesi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Starry background layers -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+    
+    <!-- Fullscreen canvas for explosion/spiral effects -->
+    <canvas id="fx-canvas"></canvas>
+    
+    <!-- Notification Area -->
+    <div id="notification-area"></div>
+
+    <div class="glass-container" id="main-ui">
+        <!-- VIEW: MAIN -->
+        <div id="view-main" class="view active">
+            <h1 class="glow-text">TUG<br><span class="subtitle">Türkiye Ulusal Gözlemevleri Enter Projesi</span></h1>
+            <div class="controls">
+                <button id="btn-new-project" class="action-btn rgb-hover">
+                    <span class="icon">+</span> Yeni Proje Başlat
+                </button>
+            </div>
+            <div class="projects-section">
+                <h2>Projeler</h2>
+                <div class="select-wrapper">
+                    <select id="projects-dropdown" class="styled-select" size="6">
+                        <option disabled>Yükleniyor...</option>
+                    </select>
+                </div>
+                <button id="btn-delete-project" class="btn-danger small-btn" style="margin-top: 10px; display: none;">Seçili Projeyi Sil</button>
+            </div>
+        </div>
+
+        <!-- VIEW: FORM -->
+        <div id="view-form" class="view">
+            <h2 class="glow-text">Yeni Proje Oluştur</h2>
+            <form id="project-form">
+                <div class="form-group">
+                    <label>Proje İsmi:</label>
+                    <input type="text" id="input-name" required autocomplete="off" placeholder="Örn: Göktaşı Gözlem Aracı">
+                </div>
+                <div class="form-group">
+                    <label>Paydaşlar (Ortaklar):</label>
+                    <input type="text" id="input-stakeholders" autocomplete="off" placeholder="Virgül ile ayırın (Örn: Ali, Ayşe)">
+                </div>
+                <div class="form-group photo-section">
+                    <label>Fotoğraf Ekle:</label>
+                    <div class="camera-container">
+                        <div id="camera-placeholder">Kamera veya Dosya Seçin</div>
+                        <video id="camera-stream" autoplay playsinline style="display:none;"></video>
+                        <canvas id="photo-canvas" style="display:none;"></canvas>
+                        <img id="photo-preview" style="display:none;" alt="Önizleme">
+                    </div>
+                    <div class="photo-controls">
+                        <button type="button" id="btn-start-camera" class="btn-secondary">Kamerayı Aç</button>
+                        <button type="button" id="btn-take-photo" class="btn-secondary" style="display:none;">Fotoğraf Çek</button>
+                        <button type="button" id="btn-retake-photo" class="btn-secondary" style="display:none;">Yeniden Çek</button>
+                        
+                        <input type="file" id="input-file" accept="image/*" style="display:none;">
+                        <button type="button" id="btn-upload-photo" class="btn-secondary">Bilgisayardan Seç</button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="btn-cancel-form" class="btn-danger">İptal</button>
+                    <button type="submit" id="btn-submit-form" class="btn-primary">İleri</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- VIEW: CONFIRMATION -->
+        <div id="view-confirm" class="view">
+            <h2 class="warning-text blink-text">Projeyi Başlatmayı Onaylıyor musun?</h2>
+            <div class="enter-container">
+                <button id="btn-enter" class="enter-btn">ENTER</button>
+                <div class="hint-container">
+                    <p class="hint-text">(Fiziksel <strong>Enter</strong> tuşuna basarak patlat!)</p>
+                </div>
+            </div>
+            <button id="btn-cancel-confirm" class="btn-danger back-btn">İptal Et</button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
